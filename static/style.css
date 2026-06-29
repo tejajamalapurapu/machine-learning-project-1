@@ -1,0 +1,133 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+
+    background:linear-gradient(135deg,#0f172a,#111827,#020617);
+    overflow:hidden;
+}
+
+/* Glowing background circles */
+body::before,
+body::after{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    filter:blur(120px);
+    z-index:-1;
+}
+
+body::before{
+    background:#00e5ff;
+    top:-100px;
+    left:-100px;
+}
+
+body::after{
+    background:#8b5cf6;
+    bottom:-100px;
+    right:-100px;
+}
+
+form{
+    width:420px;
+    padding:35px;
+
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:20px;
+
+    box-shadow:0 0 40px rgba(0,229,255,.25);
+}
+
+h1{
+    color:white;
+    text-align:center;
+    margin-bottom:10px;
+    letter-spacing:2px;
+    font-size:28px;
+}
+
+input,
+select{
+    width:100%;
+    padding:14px;
+
+    border:none;
+    border-radius:12px;
+
+    background:rgba(255,255,255,.08);
+    color:white;
+    font-size:16px;
+
+    transition:.35s;
+}
+
+input::placeholder{
+    color:#bfc9d4;
+}
+
+select option{
+    background:#111827;
+    color:white;
+}
+
+input:focus,
+select:focus{
+    outline:none;
+
+    border:1px solid #00e5ff;
+
+    box-shadow:
+    0 0 10px #00e5ff,
+    0 0 20px rgba(0,229,255,.6);
+
+    transform:scale(1.03);
+}
+
+button{
+    margin-top:10px;
+
+    padding:15px;
+
+    border:none;
+    border-radius:12px;
+
+    background:linear-gradient(90deg,#00e5ff,#8b5cf6);
+
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.35s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 0 20px #00e5ff,
+    0 0 35px #8b5cf6;
+}
+
+button:active{
+    transform:scale(.97);
+}

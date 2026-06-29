@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Price Predictor</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>Car Price Predictor</h1>
+  <form action="/predict_form" method="post">
+      <input type="number" name="year" placeholder="year">
+      <input type="number" name="mileage" placeholder="mileage">
+      <input type="number" name="tax" placeholder="tax">
+      <input type="number" name="mpg" placeholder="mileage per gallon" step="0.1">
+      <input type="number" name="engineSize" placeholder="engine size" step="0.1">
+      
+      <select name="model_name">
+        <option value="Fiesta">Fiesta</option>
+        <option value="Focus">Focus</option>
+        <option value="Puma">Puma</option>
+        <option value="Kuga">Kuga</option>
+        <option value="EcoSport">EcoSport</option>
+        <option value="C-MAX">C-MAX</option>
+        <option value="Mondeo">Mondeo</option>
+        <option value="Ka+">Ka+</option>
+        <option value="Tourneo Custom">Tourneo Custom</option>
+        <option value="S-MAX">S-MAX</option>
+        <option value="B-MAX">B-MAX</option>
+        <option value="Edge">Edge</option>
+        <option value="Tourneo Connect">Tourneo Connect</option>
+        <option value="Grand C-MAX">Grand C-MAX</option>
+        <option value="KA">KA</option>
+        <option value="Galaxy">Galaxy</option>
+        <option value="Mustang">Mustang</option>
+        <option value="Grand Tourneo Connect">Grand Tourneo Connect</option>
+        <option value="Fusion">Fusion</option>
+        <option value="Ranger">Ranger</option>
+        <option value="Streetka">Streetka</option>
+        <option value="Escort">Escort</option>
+        <option value="Transit Tourneo">Transit Tourneo</option>
+        <option value="Focus">Focus</option>
+        </select>
+        <select name="transmission">
+          <option value="Automatic">Automatic</option>
+          <option value="Manual">Manual</option>
+          <option value="Semi-Auto">Semi-Auto</option>
+        </select>
+        <select name="fuelType">
+          <option value="Petrol">Petrol</option>
+          <option value="Diesel">Diesel</option>
+          <option value="Hybrid">Hybrid</option>
+          <option value="Electric">Electric</option>
+          <option value="Other">Other</option>
+        </select>
+      <button type="submit">Predict Price</button>
+  </form>
+  {% if prediction %}
+      <h2>Predicted Price: ₹ {{ prediction*94 }}</h2>
+  {% endif %}
+  
+</body>
+</html>
